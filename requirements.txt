@@ -1,0 +1,8 @@
+streamlit
+PyMuPDF
+python-dotenv
+openai
+langchain
+langchain-openai
+chromadb
+pytest
