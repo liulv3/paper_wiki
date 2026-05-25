@@ -32,6 +32,25 @@
 - 每个阶段结束后，主 Agent 必须先总结当前阶段完成情况，再根据当前代码状态、已发现问题和 `implementation_plan.md` 调整下一阶段的目标、任务边界和验收要求。
 - 只有在主 Agent 确认下一阶段目标和验收要求没有问题后，才能创建下一阶段任务并分配给 Producer Agent。
 - 不允许在未完成阶段总结、未调整下一阶段目标或未确认下一阶段验收要求的情况下，直接进入下一阶段开发。
+- 每个阶段结束后，主 Agent 必须向用户输出简要阶段报告，说明：
+  - 当前开发进展到哪个阶段。
+  - 本阶段实现了哪些功能。
+  - 已通过哪些验证。
+  - 目前还剩哪些阶段未完成。
+  - 下一步要做什么。
+- 项目 16 个阶段必须按照 `docs/development_roadmap.md` 中的大阶段划分进行汇报。每个大阶段结束时，主 Agent 必须说明该大阶段可演示的功能，并用这些功能向用户证明该大阶段已经完成。
+- 每个阶段必须生成 Agent 工作文档：
+  - Producer 工作文档：`docs/agent_work/stage-XX-producer.md`
+  - Reviewer 工作文档：`docs/agent_work/stage-XX-reviewer.md`
+  - 主 Agent 阶段报告：`docs/stage_reports/stage-XX-report.md`
+- Reviewer 必须用格式化输出向 Producer 反馈问题。每条问题必须包含：
+  - 代码错误在哪里。
+  - 明确指出失败点。
+  - 解释为什么失败。
+  - 给出修复方向。
+- Producer 修复完成后必须通知 Reviewer 复验。Reviewer 继续检查，直到验收成功或达到最大重试次数。
+- 同一阶段 Producer/Reviewer 修复闭环最多允许 5 次。超过 5 次仍不能通过验收时，主 Agent 必须中断该阶段流程，向用户汇报阻塞原因、已尝试修复、剩余风险和建议方案，不得继续进入下一阶段。
+- Reviewer 验收完成后，主 Agent 必须查看 Producer 和 Reviewer 的工作文档，再基于当前阶段累计完成情况向用户汇报项目进度。
 
 ## 3. 问题排查与修改原则
 
